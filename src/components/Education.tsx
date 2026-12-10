@@ -15,7 +15,7 @@ export function Education() {
       <div className="shell">
         <Reveal>
           <SectionHeading
-            index="05"
+            index="06"
             label="Education"
             title={
               <>

@@ -37,10 +37,11 @@ export function Introduction() {
         <div className="mt-14 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <p className="font-serif text-[clamp(1.35rem,2vw,1.7rem)] leading-[1.55] text-navy">
-              Teresia Kubai is a procurement and supply chain management
-              professional whose career spans public-sector administration,
-              procurement operations, supplier management and institutional
-              leadership.
+              Teresia Kubai is an experienced procurement and supply chain
+              management professional whose career spans public-sector
+              administration, procurement operations, supplier management and
+              institutional leadership, with practical exposure to World
+              Bank-funded development programmes.
             </p>
           </Reveal>
 
@@ -51,15 +52,20 @@ export function Introduction() {
                 Officer at the County Government of Nyandarua, where her work
                 centres on procurement planning, regulatory compliance,
                 contract management, supplier relationships, inventory
-                management and institutional coordination.
+                management and institutional coordination. She also contributes
+                to the implementation of World Bank-funded programmes in the
+                county, including KCSAP and the ongoing NAVCDP.
               </p>
             </Reveal>
             <Reveal delay={180}>
               <p className="text-[15px] leading-[1.9] text-muted">
                 Her earlier professional experience in school administration,
                 purchasing and executive office operations has provided her
-                with a broad understanding of organisational management — and
-                a grounded perspective on how institutions actually deliver.
+                with a broad understanding of organisational management. She
+                brings practical familiarity with World Bank procurement
+                guidelines and the STEP system, and an understanding of the
+                procurement requirements applicable to World Bank and UN-funded
+                programmes.
               </p>
             </Reveal>
           </div>

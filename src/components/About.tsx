@@ -18,8 +18,8 @@ export function About() {
                   <ImageFrame
                     src={siteConfig.aboutImagePath}
                     fallbackSrc={siteConfig.portraitPath}
-                    alt="Teresia Kubai at work"
-                    label="Working portrait"
+                    alt="Teresia Kubai speaking at a professional event"
+                    label="Professional engagement"
                     hint="Add a second professional photograph at /public/images/teresia-kubai-about.jpg"
                     className="aspect-[4/5]"
                   />
@@ -30,9 +30,11 @@ export function About() {
                 />
               </div>
               <div className="mt-6 flex items-center justify-between gap-4 border-t border-navy/10 pt-4">
-                <span className="eyebrow text-[9px] text-muted">At work</span>
+                <span className="eyebrow text-[9px] text-muted">
+                  In session
+                </span>
                 <span className="font-serif text-sm italic text-navy/60">
-                  Nyandarua County, Kenya
+                  Professional forum
                 </span>
               </div>
             </div>
@@ -68,18 +70,32 @@ export function About() {
               <Reveal delay={140}>
                 <p>
                   Her career in supply chain management began with hands-on
-                  purchasing work and grew into senior responsibility within
-                  the County Government of Nyandarua. Today, as Principal
-                  Supply Chain Management Officer, she leads procurement
-                  planning, contract management, supplier engagement and
-                  compliance functions that support the effective use of public
-                  resources.
+                  purchasing work and progressed through senior leadership
+                  positions — including Chief and Principal Supply Chain
+                  Management Officer — within the County Government of
+                  Nyandarua. Today she leads procurement planning, contract
+                  management, supplier engagement and compliance functions that
+                  support the effective use of public resources.
                 </p>
               </Reveal>
               <Reveal delay={200}>
                 <p>
-                  She is committed to responsible resource management, fair
-                  process and clear accountability. Her approach combines
+                  She also contributes to the implementation of World
+                  Bank-funded development programmes in the county, including
+                  the Kenya Climate Smart Agriculture Project (KCSAP) and the
+                  ongoing National Agricultural Value Chain Development Project
+                  (NAVCDP). This work has given her practical experience within
+                  project procurement arrangements governed by World Bank
+                  guidelines, with proficiency in the STEP procurement system.
+                  Her understanding also extends to the procurement
+                  requirements and procedures applicable to World Bank and
+                  UN-funded programmes.
+                </p>
+              </Reveal>
+              <Reveal delay={260}>
+                <p>
+                  She is committed to responsible resource management,
+                  transparency and clear accountability. Her approach combines
                   technical discipline with a deep respect for the institutions
                   and communities that procurement serves — and a belief that
                   good systems are built by people who take standards
@@ -88,7 +104,7 @@ export function About() {
               </Reveal>
             </div>
 
-            <Reveal delay={260}>
+            <Reveal delay={320}>
               <figure className="mt-10 border-l-2 border-gold pl-6">
                 <blockquote className="font-serif text-xl leading-relaxed text-navy sm:text-2xl">
                   Good procurement is measured not only by what is bought, but

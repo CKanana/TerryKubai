@@ -8,7 +8,7 @@ export function Memberships() {
       <div className="shell">
         <Reveal>
           <SectionHeading
-            index="07"
+            index="08"
             label="Memberships"
             title={
               <>

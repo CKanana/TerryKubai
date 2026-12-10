@@ -4,26 +4,44 @@ import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { siteConfig } from "../data/site";
 
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
+
 export function Contact() {
-  const [prepared, setPrepared] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>("idle");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "");
-    const email = String(data.get("email") ?? "");
-    const subject = String(data.get("subject") ?? "Professional enquiry");
-    const message = String(data.get("message") ?? "");
+    const form = event.currentTarget;
+    const data = new FormData(form);
 
-    const mailSubject = encodeURIComponent(
-      `Professional enquiry — ${subject || name}`,
-    );
-    const mailBody = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    );
+    if (data.get("bot-field")) {
+      return;
+    }
 
-    window.location.href = `mailto:${siteConfig.email}?subject=${mailSubject}&body=${mailBody}`;
-    setPrepared(true);
+    setStatus("submitting");
+
+    const body = new URLSearchParams();
+    data.forEach((value, key) => {
+      body.append(key, typeof value === "string" ? value : value.name);
+    });
+    body.set("form-name", "contact");
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
+
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -49,7 +67,7 @@ export function Contact() {
           <div className="lg:col-span-5">
             <Reveal>
               <SectionHeading
-                index="10"
+                index="11"
                 label="Contact"
                 tone="dark"
                 title={
@@ -128,9 +146,26 @@ export function Contact() {
 
           <Reveal delay={160} className="lg:col-span-6 lg:col-start-7">
             <form
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
               className="border border-white/10 bg-white/[0.025] p-6 sm:p-8"
             >
+              <input type="hidden" name="form-name" value="contact" />
+              <div className="hidden" aria-hidden="true">
+                <label>
+                  Leave this field empty
+                  <input
+                    type="text"
+                    name="bot-field"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </label>
+              </div>
+
               <div className="grid gap-6 sm:grid-cols-2">
                 <label className="block">
                   <span className="eyebrow text-[8px] text-white/45">
@@ -188,14 +223,16 @@ export function Contact() {
 
               <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="max-w-[18rem] text-[10px] leading-relaxed text-white/35">
-                  This form prepares an email in your mail application. No data
-                  is stored on this website.
+                  Your message is delivered securely to Teresia Kubai&rsquo;s
+                  inbox. Your details are used only to respond to your enquiry.
                 </p>
                 <button
                   type="submit"
-                  className="group inline-flex shrink-0 items-center justify-center gap-3 bg-gold px-6 py-3.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-navy transition-colors duration-300 hover:bg-gold-soft"
+                  disabled={status === "submitting"}
+                  aria-busy={status === "submitting"}
+                  className="group inline-flex shrink-0 items-center justify-center gap-3 bg-gold px-6 py-3.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-navy transition-colors duration-300 hover:bg-gold-soft disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Send Enquiry
+                  {status === "submitting" ? "Sending..." : "Send Enquiry"}
                   <ArrowUpRight
                     className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     strokeWidth={1.8}
@@ -204,14 +241,29 @@ export function Contact() {
                 </button>
               </div>
 
-              {prepared ? (
+              {status === "success" ? (
                 <p
                   role="status"
                   className="mt-5 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-gold-soft"
                 >
-                  Your email application has been opened with the message
-                  prepared. If it did not open, please email directly using the
-                  address provided.
+                  Thank you. Your message has been received and will be directed
+                  to Teresia Kubai&rsquo;s inbox.
+                </p>
+              ) : null}
+
+              {status === "error" ? (
+                <p
+                  role="alert"
+                  className="mt-5 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-gold-soft"
+                >
+                  Your message could not be sent. Please try again, or email{" "}
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="underline decoration-gold/50 underline-offset-2 hover:text-ivory"
+                  >
+                    {siteConfig.email}
+                  </a>{" "}
+                  directly.
                 </p>
               ) : null}
             </form>

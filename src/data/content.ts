@@ -1,10 +1,12 @@
 import {
   Boxes,
   ClipboardList,
-  FileSignature,
+  Globe2,
   Handshake,
   ShieldCheck,
+  Sprout,
   UsersRound,
+  Wheat,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,62 +19,66 @@ export type ExpertiseArea = {
 
 export const expertiseAreas: ExpertiseArea[] = [
   {
-    title: "Procurement Planning",
+    title: "Procurement Planning & Tender Management",
     description:
-      "Procurement planning that aligns institutional needs with sound strategy and measurable outcomes.",
+      "Planning and tender management that align institutional needs with sound strategy and defensible processes.",
     items: [
       "Annual procurement plans",
-      "Tender preparation",
+      "Tender preparation & management",
       "Procurement strategy",
+      "Procurement documentation",
     ],
     icon: ClipboardList,
   },
   {
-    title: "Procurement Governance and Compliance",
+    title: "Procurement Governance, Compliance & Accountability",
     description:
-      "Governance that keeps every process defensible, documented and aligned to the law.",
+      "Governance that keeps procurement documented, defensible and accountable to regulatory standards.",
     items: [
       "Procurement procedures",
       "Regulatory compliance",
       "Statutory reporting",
+      "Transparency & accountability",
     ],
     icon: ShieldCheck,
   },
   {
-    title: "Supplier Management",
+    title: "Supplier & Contract Management",
     description:
-      "Supplier relationships built on fairness, diligence and consistent performance.",
+      "Supplier relationships and contract oversight built on fairness, diligence and consistent performance.",
     items: [
-      "Supplier sourcing",
-      "Supplier evaluation",
-      "Contract negotiations and relationships",
+      "Supplier sourcing & evaluation",
+      "Contract negotiations & relationships",
+      "Procurement & bidding processes",
+      "Contract oversight & documentation",
     ],
     icon: Handshake,
   },
   {
-    title: "Contract Management",
+    title: "Donor-Funded Procurement & Project Implementation",
     description:
-      "End-to-end contract oversight that protects public value at every stage of the process.",
+      "Practical procurement support for World Bank-funded programmes, applied within international governance and accountability requirements.",
     items: [
-      "Procurement and bidding processes",
-      "Contract oversight",
-      "Procurement documentation",
+      "World Bank procurement guidelines",
+      "KCSAP & NAVCDP implementation support",
+      "Procurement planning & documentation",
+      "International funding requirements",
     ],
-    icon: FileSignature,
+    icon: Globe2,
   },
   {
-    title: "Inventory and Asset Management",
+    title: "Inventory, Stores & Asset Management",
     description:
       "Disciplined stewardship of stores, warehouses and institutional assets.",
     items: [
       "Inventory control",
-      "Warehousing",
+      "Warehousing & stores",
       "Disposal of obsolete assets",
     ],
     icon: Boxes,
   },
   {
-    title: "Leadership and Administration",
+    title: "Institutional Leadership & Administration",
     description:
       "Team leadership and institutional coordination grounded in clarity and accountability.",
     items: [
@@ -182,6 +188,58 @@ export const experienceEntries: ExperienceEntry[] = [
       "Coordinating outgoing correspondence.",
       "Supervising subordinate staff.",
     ],
+  },
+];
+
+export type DevelopmentProject = {
+  id: string;
+  name: string;
+  shortName: string;
+  organisation: string;
+  funding: string;
+  status?: string;
+  summary: string;
+  contributions: string[];
+  value?: string;
+  valueNote?: string;
+  icon: LucideIcon;
+};
+
+export const developmentProjects: DevelopmentProject[] = [
+  {
+    id: "kcsap",
+    name: "Kenya Climate Smart Agriculture Project",
+    shortName: "KCSAP",
+    organisation: "County Government of Nyandarua",
+    funding: "World Bank",
+    summary:
+      "Procurement support within a World Bank-funded climate-smart agriculture programme in Nyandarua County.",
+    contributions: [
+      "Participated in the implementation of the Kenya Climate Smart Agriculture Project in Nyandarua County.",
+      "Gained practical experience handling procurement processes under World Bank-funded project arrangements.",
+      "Applied World Bank procurement guidelines and procedures in support of project implementation.",
+    ],
+    icon: Sprout,
+  },
+  {
+    id: "navcdp",
+    name: "National Agricultural Value Chain Development Project",
+    shortName: "NAVCDP",
+    organisation: "County Government of Nyandarua",
+    funding: "World Bank",
+    status: "Ongoing",
+    summary:
+      "Current procurement contribution to a major World Bank-funded agricultural value chain programme.",
+    contributions: [
+      "Currently part of the team implementing the National Agricultural Value Chain Development Project.",
+      "Participates in the implementation of a major World Bank-funded development programme.",
+      "Applies World Bank procurement guidelines and procedures in project implementation.",
+      "Works within the procurement and accountability requirements of a large-scale development project.",
+    ],
+    value: "KES 700 million",
+    valueNote:
+      "Approximate programme value — not funds personally managed.",
+    icon: Wheat,
   },
 ];
 
@@ -328,15 +386,25 @@ export const memberships: Membership[] = [
   },
 ];
 
+export const featuredSystem = {
+  acronym: "STEP",
+  name: "Systematic Tracking of Exchanges in Procurement",
+  description:
+    "Proficient in using the World Bank's STEP procurement system to support procurement processes and project implementation under World Bank-funded programmes.",
+};
+
+export const procurementCapabilities = [
+  "World Bank procurement guidelines and procedures",
+  "Procurement within internationally funded development projects",
+  "Procurement planning and documentation",
+  "Procurement governance, transparency and accountability",
+];
+
 export const systems = [
-  "Systematic Tracking and Exchanges in Procurement (STEP)",
-  "Integrated Financial Management Information System (IFMIS)",
-  "Microsoft Word",
-  "Microsoft Excel",
-  "Microsoft PowerPoint",
-  "Microsoft Access",
+  "IFMIS — Integrated Financial Management Information System",
+  "Microsoft Office Suite (Word, Excel, PowerPoint, Access)",
   "QuickBooks",
-  "Internet operations",
+  "Internet-based procurement and administrative systems",
 ];
 
 export const personalInterests = [

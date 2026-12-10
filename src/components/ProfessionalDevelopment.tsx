@@ -14,7 +14,7 @@ export function ProfessionalDevelopment() {
             <Reveal>
               <div className="lg:sticky lg:top-28">
                 <SectionHeading
-                  index="06"
+                  index="07"
                   label="Development"
                   title={
                     <>

@@ -41,7 +41,7 @@ export function Interests() {
           <div className="eyebrow flex items-center gap-3 text-gold-soft/80">
             <span aria-hidden className="h-px w-8 bg-gold-soft/60" />
             <span>
-              09 <span className="text-gold-soft/40">/</span> Personal
+              10 <span className="text-gold-soft/40">/</span> Personal
             </span>
           </div>
           <h2 className="mt-5 font-serif text-[clamp(2.2rem,4.2vw,3.3rem)] leading-[1.08] tracking-[-0.015em]">

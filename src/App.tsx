@@ -5,6 +5,7 @@ import { Introduction } from "./components/Introduction";
 import { About } from "./components/About";
 import { Expertise } from "./components/Expertise";
 import { Experience } from "./components/Experience";
+import { Projects } from "./components/Projects";
 import { Education } from "./components/Education";
 import { ProfessionalDevelopment } from "./components/ProfessionalDevelopment";
 import { Memberships } from "./components/Memberships";
@@ -50,6 +51,7 @@ function App() {
         <About />
         <Expertise />
         <Experience />
+        <Projects />
         <Education />
         <ProfessionalDevelopment />
         <Memberships />

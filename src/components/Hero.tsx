@@ -81,8 +81,10 @@ export function Hero() {
             <Reveal delay={120}>
               <p className="mt-7 max-w-xl text-[15px] leading-[1.9] text-white/60 sm:text-base">
                 A procurement and supply chain management professional with
-                extensive experience in public-sector leadership, procurement
-                governance, contract management and institutional operations.
+                extensive public-sector experience, practical exposure to
+                World Bank-funded development programmes, and a background
+                spanning procurement governance, contract management and
+                institutional operations.
               </p>
             </Reveal>
 

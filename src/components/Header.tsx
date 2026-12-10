@@ -74,7 +74,10 @@ export function Header({ activeSection }: HeaderProps) {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <nav
+            className="hidden items-center gap-5 lg:flex xl:gap-7"
+            aria-label="Primary"
+          >
             {navItems.map((item) => (
               <a
                 key={item.id}
@@ -82,7 +85,7 @@ export function Header({ activeSection }: HeaderProps) {
                 aria-current={
                   activeSection === item.id ? "location" : undefined
                 }
-                className={`relative py-2 text-[10px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ${
+                className={`relative py-2 text-[9px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 xl:text-[10px] xl:tracking-[0.22em] ${
                   activeSection === item.id
                     ? "text-gold"
                     : "text-white/60 hover:text-ivory"
@@ -104,7 +107,7 @@ export function Header({ activeSection }: HeaderProps) {
               href={siteConfig.cvUrl}
               target="_blank"
               rel="noreferrer"
-              className="hidden items-center gap-2 border border-gold/45 px-4 py-2.5 text-[9px] font-medium uppercase tracking-[0.2em] text-gold-soft transition-colors duration-300 hover:bg-gold hover:text-navy sm:inline-flex"
+              className="hidden items-center gap-2 border border-gold/45 px-3 py-2 text-[8px] font-medium uppercase tracking-[0.16em] text-gold-soft transition-colors duration-300 hover:bg-gold hover:text-navy sm:inline-flex lg:px-3.5 xl:px-4 xl:py-2.5 xl:text-[9px] xl:tracking-[0.2em]"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={1.6} />
               Download CV
