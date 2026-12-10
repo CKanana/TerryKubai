@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Teresia Kubai",
   initials: "TK",
   role: "Procurement & Supply Chain Management Professional",
-  email: "teresia.kubai@example.com",
+  email: "terrykubai2013@gmail.com",
   location: "Nyandarua County, Kenya",
   cvUrl:
     "https://drive.google.com/uc?export=download&id=1Tsl4vegBDq_JGqJh-hza4jnsujtTtgt_",
